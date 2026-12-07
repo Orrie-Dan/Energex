@@ -65,6 +65,7 @@ export const uiEn = {
     terms: "Terms",
     privacyPolicy: "Privacy Policy",
     termsOfUse: "Terms of Use",
+    cookieSettings: "Cookie settings",
     home: "Home",
     navigation: "Navigation",
     solutions: "Solutions",
@@ -191,6 +192,8 @@ export const uiEn = {
     privacyForm:
       "Until the approved policy is published, contact-form fields on this website are for interface preview only and are not connected to a live submission endpoint.",
     privacyRegistration: "Business Registration Certificate No. {registration}. Nature of business: {nature}.",
+    privacyAnalytics:
+      "Analytics: if you accept analytics cookies in the cookie banner, this website uses Google Analytics 4 to measure visits, pages viewed and contact actions (such as email or phone link clicks and enquiry submissions). Google Signals and advertising features are disabled. If you decline, no analytics cookies are set. You can change your choice at any time with the \"Cookie settings\" link in the footer.",
     termsBanner: "These terms are awaiting legal review and will be replaced with approved text.",
     termsHeading: "Terms of Use",
     termsBody:
@@ -236,6 +239,14 @@ export const uiEn = {
     heading: "Page not found",
     body: "The page you requested does not exist or has moved.",
     home: "Go to the homepage",
+  },
+  consent: {
+    label: "Cookie consent",
+    message:
+      "With your permission, we use Google Analytics cookies to understand how visitors use this website. No advertising cookies are used.",
+    privacyLabel: "Privacy policy",
+    accept: "Accept",
+    decline: "Decline",
   },
 };
 

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { formatText, type Locale } from "../../../i18n/config";
 import { getContent } from "../../../i18n/content";
+import { isValidMeasurementId } from "../../../lib/analytics";
+import CookieSettingsButton from "../cookie-settings-button";
 import { Emph } from "./emph";
 import { LOGO_ON_DARK } from "./site-header";
 
@@ -50,6 +52,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <Link href={href("/terms")} className="nx-foot-link nx-focus inline-flex min-h-11 items-center lg:min-h-0">
               {ui.chrome.termsOfUse}
             </Link>
+            {isValidMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) && (
+              <CookieSettingsButton
+                label={ui.chrome.cookieSettings}
+                className="nx-foot-link nx-focus inline-flex min-h-11 cursor-pointer items-center border-0 bg-transparent p-0 text-inherit lg:min-h-0"
+              />
+            )}
           </span>
         </div>
       </div>

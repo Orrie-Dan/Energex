@@ -10,6 +10,7 @@ import { LOCALES, LOCALE_META, isLocale } from "../../i18n/config";
 import { getContent } from "../../i18n/content";
 import { languageAlternates } from "../../i18n/metadata";
 import { SITE_ORIGIN } from "../../lib/site";
+import AnalyticsConsent from "../components/analytics-consent";
 import ScrollMotion from "../components/scroll-motion";
 import SiteMotion from "../components/site-motion";
 import DittoBehaviors from "../ditto/behaviors";
@@ -73,6 +74,7 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const { ui, href } = getContent(locale);
   return (
     <html lang={LOCALE_META[locale].htmlLang}>
       <body className="block text-foreground [font-family:sans-serif] text-xs font-normal not-italic leading-3.5 tracking-[normal] [word-spacing:0px] text-start normal-case whitespace-normal [word-break:normal] [overflow-wrap:normal] indent-0 [text-shadow:none] [font-variant-caps:normal] [font-feature-settings:normal] list-outside [writing-mode:horizontal-tb] [direction:ltr] bg-background" data-cid="n0">
@@ -81,6 +83,7 @@ export default async function LocaleLayout({
         <DittoBehaviors />
         <ScrollMotion />
         <SiteMotion />
+        <AnalyticsConsent text={ui.consent} privacyHref={href("/privacy")} />
       </body>
     </html>
   );

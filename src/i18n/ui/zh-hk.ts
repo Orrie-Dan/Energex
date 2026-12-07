@@ -64,6 +64,7 @@ export const uiZhHk: UiText = {
     terms: "條款",
     privacyPolicy: "私隱政策",
     termsOfUse: "使用條款",
+    cookieSettings: "Cookie 設定",
     home: "主頁",
     navigation: "導覽",
     solutions: "解決方案",
@@ -185,6 +186,8 @@ export const uiZhHk: UiText = {
       "{name}（{address}）尊重您的私隱。涵蓋資料收集、使用、保留、Cookie、跨境轉移及您的權利的完整政策，將於法律顧問審閱後在此發佈。",
     privacyForm: "在經核准的政策發佈前，本網站的聯絡表格欄位僅供介面預覽，並未連接任何實際提交端點。",
     privacyRegistration: "商業登記證號碼 {registration}。業務性質：{nature}。",
+    privacyAnalytics:
+      "分析工具：如您在 Cookie 橫額中接受分析 Cookie，本網站會使用 Google Analytics 4 量度瀏覽次數、瀏覽頁面及聯絡操作（例如點擊電郵或電話連結及提交查詢）。Google 信號及廣告功能均已停用。如您拒絕，本網站不會設定任何分析 Cookie。您可隨時透過頁尾的「Cookie 設定」連結更改選擇。",
     termsBanner: "本條款有待法律審閱，日後將以經核准的文本取代。",
     termsHeading: "使用條款",
     termsBody:
@@ -230,5 +233,12 @@ export const uiZhHk: UiText = {
     heading: "找不到頁面",
     body: "您要求的頁面不存在或已移動。",
     home: "返回主頁",
+  },
+  consent: {
+    label: "Cookie 同意",
+    message: "在您同意的情況下，我們會使用 Google Analytics Cookie 了解訪客如何使用本網站。本網站不使用廣告 Cookie。",
+    privacyLabel: "私隱政策",
+    accept: "接受",
+    decline: "拒絕",
   },
 };

@@ -25,6 +25,7 @@ import {
   type ProjectInquiryFields,
 } from "../../../lib/inquiry/validate";
 import { Emph } from "../../components/shell/emph";
+import { trackEvent } from "../../../lib/analytics";
 import { TurnstileWidget } from "./turnstile-widget";
 
 const EMPTY_PROJECT: ProjectInquiryFields = {
@@ -225,6 +226,7 @@ export function ContactForm({
           ? await submitInquiry({ mode: "project", fields: project }, attempt)
           : await submitInquiry({ mode: "equipment", fields: equipment }, attempt);
       setOutcome(result);
+      if (result.status === "accepted") trackEvent("generate_lead", { form: mode === "project" ? "project_inquiry" : "equipment_inquiry" });
       if (result.status === "invalid") {
         setErrors(result.errors);
         focusFirstError(result.errors);
