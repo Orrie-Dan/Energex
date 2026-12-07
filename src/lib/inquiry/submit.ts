@@ -107,6 +107,52 @@ export async function interpretInquiryResponse(response: Response): Promise<Inqu
   return response.status >= 500 ? { status: "uncertain" } : { status: "failed" };
 }
 
+/**
+ * Stable reference for a Formspree submission, derived from the attempt's idempotency
+ * key so an unchanged retry shows the same reference. Formspree itself does not
+ * de-duplicate, so retries can arrive twice; the reference lets the team spot that.
+ */
+export function formspreeReference(idempotencyKey: string): string {
+  const hex = idempotencyKey.replace(/[^0-9a-f]/gi, "").toUpperCase().padEnd(10, "0");
+  return `ENX-${hex.slice(0, 10)}`;
+}
+
+async function submitToFormspree(
+  endpoint: string,
+  submission: InquirySubmission,
+  attempt: InquiryAttempt,
+  fetchImpl: typeof fetch,
+  timeoutMs: number,
+): Promise<InquiryDeliveryResult> {
+  const reference = formspreeReference(attempt.idempotencyKey);
+  const kind = submission.mode === "project" ? "Project inquiry" : "Equipment inquiry";
+  const fields = submission.fields as Record<string, unknown>;
+  const email = typeof fields.email === "string" ? fields.email.trim() : "";
+  let response: Response;
+  try {
+    response = await fetchImpl(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        ...fields,
+        inquiry_type: kind,
+        reference,
+        _subject: `ENERGEX website: ${kind} ${reference}`,
+        ...(email ? { _replyto: email } : {}),
+        _gotcha: attempt.honeypot,
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  } catch {
+    // Formspree has no retry de-duplication, so report a plain failure rather than "uncertain".
+    return { status: "failed" };
+  }
+  if (response.ok) return { status: "accepted", reference };
+  if (response.status === 429) return { status: "rate_limited", retryAfterSeconds: 60 };
+  return { status: "failed" };
+}
+
 export type SubmitOptions = {
   config?: PublicInquiryConfig;
   fetchImpl?: typeof fetch;
@@ -120,6 +166,15 @@ export async function submitInquiry(
 ): Promise<InquiryDeliveryResult> {
   const config = options.config ?? publicInquiryConfig;
   if (!config.enabled) return { status: "unavailable" };
+  if (config.delivery === "formspree") {
+    return submitToFormspree(
+      config.formspreeEndpoint,
+      submission,
+      attempt,
+      options.fetchImpl ?? fetch,
+      options.timeoutMs ?? CLIENT_TIMEOUT_MS,
+    );
+  }
 
   const shared = {
     turnstileToken: attempt.turnstileToken,

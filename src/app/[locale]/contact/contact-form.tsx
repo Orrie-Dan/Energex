@@ -12,7 +12,7 @@ import {
   inquiryMessages,
   inquiryOutcomeMessage,
 } from "../../../lib/inquiry/messages";
-import { publicInquiryConfig } from "../../../lib/inquiry/public-config";
+import { needsTurnstile, publicInquiryConfig } from "../../../lib/inquiry/public-config";
 import { submitInquiry, type InquiryDeliveryResult } from "../../../lib/inquiry/submit";
 import {
   INQUIRY_FIELD_NAMES,
@@ -103,6 +103,8 @@ export function ContactForm({
   defaultMode = "project",
 }: ContactFormProps) {
   const live = publicInquiryConfig.enabled;
+  // Turnstile guards only the server route; Formspree applies its own spam filtering.
+  const turnstile = needsTurnstile(publicInquiryConfig) ? publicInquiryConfig : null;
   const messageLocale = inquiryLocaleFor(locale);
   const inquiryStateText = inquiryMessages[messageLocale].state;
   const markers: FieldMarkers = { required: text.requiredSr, optional: text.optional };
@@ -211,7 +213,7 @@ export function ContactForm({
       setOutcome({ status: "unavailable" });
       return;
     }
-    if (!turnstileToken) {
+    if (turnstile && !turnstileToken) {
       setOutcome({ status: "verification_failed" });
       return;
     }
@@ -219,7 +221,7 @@ export function ContactForm({
     const idempotencyKey = attemptRef.current.begin();
     if (!idempotencyKey) return;
     setSubmitting(true);
-    const attempt = { turnstileToken, idempotencyKey, honeypot };
+    const attempt = { turnstileToken: turnstileToken ?? "", idempotencyKey, honeypot };
     try {
       const result =
         mode === "project"
@@ -488,14 +490,14 @@ export function ContactForm({
         </label>
       </div>
 
-      {live && !accepted ? (
+      {turnstile && !accepted ? (
         turnstileUnavailable ? (
           <p className="m-0 text-sm text-[#9f1239]" role="status">
             {inquiryStateText.verificationUnavailable}
           </p>
         ) : (
           <TurnstileWidget
-            siteKey={publicInquiryConfig.turnstileSiteKey}
+            siteKey={turnstile.turnstileSiteKey}
             language={locale === "zh-hk" ? "zh-tw" : "en"}
             resetSignal={turnstileReset}
             onToken={setTurnstileToken}
@@ -506,7 +508,7 @@ export function ContactForm({
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--nx-line)] pt-[22px]">
         <span className="text-sm text-[var(--nx-muted)]">
-          {live && !accepted && !submitting && !turnstileToken && !turnstileUnavailable
+          {turnstile && !accepted && !submitting && !turnstileToken && !turnstileUnavailable
             ? inquiryStateText.verificationPending
             : null}
         </span>
@@ -517,7 +519,7 @@ export function ContactForm({
         ) : (
           <button
             type="submit"
-            disabled={submitting || (live && (!turnstileToken || turnstileUnavailable))}
+            disabled={submitting || (turnstile !== null && (!turnstileToken || turnstileUnavailable))}
             className="nx-btn nx-btn--accent nx-btn--lg border-0 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitLabel} <span aria-hidden="true">→</span>

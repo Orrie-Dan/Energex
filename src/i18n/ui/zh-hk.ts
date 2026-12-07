@@ -185,6 +185,7 @@ export const uiZhHk: UiText = {
     privacyBody:
       "{name}（{address}）尊重您的私隱。涵蓋資料收集、使用、保留、Cookie、跨境轉移及您的權利的完整政策，將於法律顧問審閱後在此發佈。",
     privacyForm: "在經核准的政策發佈前，本網站的聯絡表格欄位僅供介面預覽，並未連接任何實際提交端點。",
+    privacyFormLive: "透過聯絡表格提交的查詢會經由我們的表格服務供應商 Formspree 以電郵傳送至 ENERGEX 團隊，並只會用於回覆您的查詢。",
     privacyRegistration: "商業登記證號碼 {registration}。業務性質：{nature}。",
     privacyAnalytics:
       "分析工具：如您在 Cookie 橫額中接受分析 Cookie，本網站會使用 Google Analytics 4 量度瀏覽次數、瀏覽頁面及聯絡操作（例如點擊電郵或電話連結及提交查詢）。Google 信號及廣告功能均已停用。如您拒絕，本網站不會設定任何分析 Cookie。您可隨時透過頁尾的「Cookie 設定」連結更改選擇。",

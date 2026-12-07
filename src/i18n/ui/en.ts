@@ -191,6 +191,8 @@ export const uiEn = {
       "{name} ({address}) respects your privacy. A full policy covering data collection, use, retention, cookies, international transfers and your rights will be published here following counsel review.",
     privacyForm:
       "Until the approved policy is published, contact-form fields on this website are for interface preview only and are not connected to a live submission endpoint.",
+    privacyFormLive:
+      "Inquiries sent through the contact form are delivered to the ENERGEX team by email through our form provider, Formspree, and are used only to respond to your inquiry.",
     privacyRegistration: "Business Registration Certificate No. {registration}. Nature of business: {nature}.",
     privacyAnalytics:
       "Analytics: if you accept analytics cookies in the cookie banner, this website uses Google Analytics 4 to measure visits, pages viewed and contact actions (such as email or phone link clicks and enquiry submissions). Google Signals and advertising features are disabled. If you decline, no analytics cookies are set. You can change your choice at any time with the \"Cookie settings\" link in the footer.",

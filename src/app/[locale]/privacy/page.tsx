@@ -4,6 +4,7 @@ import { formatText, isLocale, type Locale } from "../../../i18n/config";
 import { getContent } from "../../../i18n/content";
 import { pageMetadata } from "../../../i18n/metadata";
 import { isValidMeasurementId } from "../../../lib/analytics";
+import { publicInquiryConfig } from "../../../lib/inquiry/public-config";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -28,7 +29,9 @@ export default async function PrivacyPage({ params }: Props) {
         <p className="mt-4 text-[#011836]/80">
           {formatText(t.privacyBody, { name: brand.name, address: brand.addressLines.join(", ") })}
         </p>
-        <p className="mt-4 text-sm text-[#011836]/70">{t.privacyForm}</p>
+        <p className="mt-4 text-sm text-[#011836]/70">
+          {publicInquiryConfig.enabled && publicInquiryConfig.delivery === "formspree" ? t.privacyFormLive : t.privacyForm}
+        </p>
         {/* Shown only once analytics is configured, i.e. when the consent banner exists. */}
         {isValidMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) && (
           <p className="mt-4 text-sm text-[#011836]/70">{t.privacyAnalytics}</p>
