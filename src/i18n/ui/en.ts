@@ -8,7 +8,7 @@ export const uiEn = {
     siteDescription:
       "ENERGEX Global Solutions — one partner across integrated energy development, delivery, operations, and digital energy. From concept to power.",
     home: {
-      title: "ENERGEX",
+      title: "ENERGEX Global Solutions | Integrated Energy Development & Power Equipment",
       description:
         "ENERGEX Global Solutions — one partner across integrated energy development, delivery, operations, and digital energy. From concept to power.",
     },

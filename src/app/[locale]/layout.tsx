@@ -54,6 +54,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       description,
       images: [brand.logoLight],
     },
+    // Search Console HTML-tag verification; set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION to the tag's content value.
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+      : {}),
     icons: {
       icon: [{ url: "/assets/energex/favicon.svg", type: "image/svg+xml" }],
     },

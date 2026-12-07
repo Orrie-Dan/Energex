@@ -10,7 +10,7 @@ export const uiZhHk: UiText = {
     siteDescription:
       "ENERGEX Global Solutions——由綜合能源開發、交付、營運到數碼能源，一個夥伴全程負責。從概念到電力。",
     home: {
-      title: "ENERGEX",
+      title: "ENERGEX Global Solutions | 綜合能源開發及電力設備",
       description:
         "ENERGEX Global Solutions——由綜合能源開發、交付、營運到數碼能源，一個夥伴全程負責。從概念到電力。",
     },
